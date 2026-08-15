@@ -832,7 +832,30 @@ def get_countries():
 # RUN THE SERVER
 # ================================================================
 
+# ================================================================
+# RUN THE SERVER (RAILWAY COMPATIBLE)
+# ================================================================
+
 if __name__ == '__main__':
+    print("=" * 70)
+    print("🌍 GLOBALPOP-AI SERVER STARTING...")
+    print("=" * 70)
+    print(f"📋 Application: {APP_NAME} v{APP_VERSION}")
+    print(f"📝 Description: {APP_DESCRIPTION}")
+    print("=" * 70)
+    print("🛑 Press CTRL + C to stop the server")
+    print("=" * 70)
+
+    import os
+    port = int(os.environ.get('PORT', 5000))
+    host = os.environ.get('HOST', '0.0.0.0')
+
+    try:
+        test_connection()
+    except:
+        print("⚠️ Database connection skipped (Railway mode)")
+
+    app.run(debug=False, host=host, port=port)
     print("=" * 70)
     print("🌍 GLOBALPOP-AI SERVER STARTING...")
     print("=" * 70)
