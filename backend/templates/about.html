@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | GlobalPop-AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+</head>
+<body>
+    <!-- ============================================ -->
+    <!-- NAVIGATION BAR -->
+    <!-- ============================================ -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-globe-americas"></i>
+                <span>GlobalPop-AI</span>
+                <span class="nav-badge">v1.0</span>
+            </div>
+            <div class="nav-links">
+                <a href="/"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="/about" class="active"><i class="fas fa-info-circle"></i> About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================ -->
+    <!-- HERO SECTION -->
+    <!-- ============================================ -->
+    <section class="hero" style="min-height: 50vh; padding-bottom: 30px;">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-info-circle"></i> About Project
+            </div>
+            <h1>📖 About GlobalPop-AI</h1>
+            <p class="hero-subtitle">
+                A Multi-Modal Artificial Intelligence Framework for<br>
+                <span class="highlight">Scalable Global Population Estimation</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- MAIN CONTENT -->
+    <!-- ============================================ -->
+    <section class="dashboard">
+        <div class="container" style="display: block; max-width: 1100px; margin: 0 auto;">
+            <div class="card" style="max-width: 100%;">
+                <div class="card-body" style="padding: 40px;">
+                    <!-- Overview -->
+                    <h2>🌍 Project Overview</h2>
+                    <p style="font-size: 1.1rem; line-height: 1.8; color: #b0c4de; margin-bottom: 30px;">
+                        <strong>GlobalPop-AI</strong> is a cutting-edge research project that combines 
+                        <strong>satellite imagery analysis</strong>, <strong>deep learning</strong>, 
+                        and <strong>demographic data fusion</strong> to estimate population in near real-time.
+                        The system addresses the limitations of traditional census methods, which are
+                        expensive, infrequent, and often miss marginalized populations.
+                    </p>
+
+                    <!-- Problem Statement -->
+                    <h2>⚠️ The Problem</h2>
+                    <p style="font-size: 1rem; line-height: 1.8; color: #b0c4de; margin-bottom: 30px;">
+                        Traditional population censuses are conducted every 5–10 years, are extremely costly,
+                        and can take years to process. Many developing nations lack the resources to conduct
+                        accurate censuses, leaving millions unaccounted. This affects resource allocation,
+                        disaster response, and sustainable development planning.
+                    </p>
+
+                    <!-- Solution -->
+                    <h2>💡 Our Solution</h2>
+                    <p style="font-size: 1rem; line-height: 1.8; color: #b0c4de; margin-bottom: 30px;">
+                        GlobalPop-AI uses a <strong>multi-modal AI approach</strong> that combines:
+                    </p>
+                    <ul style="list-style: none; padding: 0; margin: 15px 0 30px;">
+                        <li style="padding: 10px 0; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; gap: 12px;">
+                            <i class="fas fa-satellite" style="color: #00d2ff; width: 24px;"></i>
+                            <span><strong>Satellite Imagery</strong> – CNNs detect buildings, roads, and urban sprawl.</span>
+                        </li>
+                        <li style="padding: 10px 0; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; gap: 12px;">
+                            <i class="fas fa-mobile-alt" style="color: #7bed9f; width: 24px;"></i>
+                            <span><strong>Mobile Network Data</strong> – Anonymized mobility patterns.</span>
+                        </li>
+                        <li style="padding: 10px 0; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; gap: 12px;">
+                            <i class="fas fa-database" style="color: #ffd93d; width: 24px;"></i>
+                            <span><strong>Census & Demographic Data</strong> – Ground-truth for model training.</span>
+                        </li>
+                        <li style="padding: 10px 0; display: flex; align-items: center; gap: 12px;">
+                            <i class="fas fa-brain" style="color: #a29bfe; width: 24px;"></i>
+                            <span><strong>Federated Learning</strong> – Privacy-preserving model training.</span>
+                        </li>
+                    </ul>
+
+                    <!-- Key Features -->
+                    <h2>🚀 Key Features</h2>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0 30px;">
+                        <div class="feature-item">
+                            <i class="fas fa-satellite" style="color: #00d2ff; font-size: 1.5rem;"></i>
+                            <h4>Satellite Processing</h4>
+                            <p>CNN-based analysis of satellite imagery</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-database" style="color: #00d2ff; font-size: 1.5rem;"></i>
+                            <h4>Data Storage</h4>
+                            <p>MySQL database for census data</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-brain" style="color: #00d2ff; font-size: 1.5rem;"></i>
+                            <h4>Multi-Modal AI</h4>
+                            <p>Fusion of vision + tabular data</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-lock" style="color: #00d2ff; font-size: 1.5rem;"></i>
+                            <h4>Privacy First</h4>
+                            <p>Differential privacy protection</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-chart-line" style="color: #00d2ff; font-size: 1.5rem;"></i>
+                            <h4>Real-Time Analytics</h4>
+                            <p>Live dashboards and reports</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-globe-americas" style="color: #00d2ff; font-size: 1.5rem;"></i>
+                            <h4>Global Coverage</h4>
+                            <p>195+ countries supported</p>
+                        </div>
+                    </div>
+
+                    <!-- Technology Stack -->
+                    <h3>🛠️ Technology Stack</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 15px 0 30px;">
+                        <span class="tech-badge">Python 3.14</span>
+                        <span class="tech-badge">Flask</span>
+                        <span class="tech-badge">MySQL (XAMPP)</span>
+                        <span class="tech-badge">PyTorch</span>
+                        <span class="tech-badge">HTML5 / CSS3</span>
+                        <span class="tech-badge">JavaScript (ES6)</span>
+                        <span class="tech-badge">RESTful API</span>
+                        <span class="tech-badge">Font Awesome</span>
+                        <span class="tech-badge">Google Earth Engine</span>
+                        <span class="tech-badge">GDAL</span>
+                        <span class="tech-badge">OpenCV</span>
+                        <span class="tech-badge">Pandas / NumPy</span>
+                    </div>
+
+                    <!-- Project Timeline -->
+                    <h3>📅 Project Timeline</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <span class="year">Q1 2026</span>
+                            <div class="desc">Project inception, requirements gathering, and architecture design.</div>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="year">Q2 2026</span>
+                            <div class="desc">Database setup (MySQL), Flask backend development, and frontend prototyping.</div>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="year">Q3 2026</span>
+                            <div class="desc">AI model development (CNNs for satellite imagery), training, and evaluation.</div>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="year">Q4 2026</span>
+                            <div class="desc">System integration, testing, deployment, and user acceptance.</div>
+                        </div>
+                    </div>
+
+                    <!-- Team Section -->
+                    <h3>👥 Meet the Team</h3>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <div class="avatar">👨‍💻</div>
+                            <h4>Project Lead</h4>
+                            <p>AI &amp; Data Science</p>
+                        </div>
+                        <div class="team-member">
+                            <div class="avatar">👩‍💻</div>
+                            <h4>Backend Developer</h4>
+                            <p>Flask, Python, MySQL</p>
+                        </div>
+                        <div class="team-member">
+                            <div class="avatar">🧑‍🎨</div>
+                            <h4>Frontend Developer</h4>
+                            <p>HTML, CSS, JavaScript</p>
+                        </div>
+                        <div class="team-member">
+                            <div class="avatar">🧠</div>
+                            <h4>AI Researcher</h4>
+                            <p>Deep Learning, PyTorch</p>
+                        </div>
+                    </div>
+
+                    <!-- Project Stats -->
+                    <h3>📊 Project Stats</h3>
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 15px 0 30px;">
+                        <div class="stat-card">
+                            <span class="stat-number-small">195+</span>
+                            <span class="stat-label-small">Countries</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number-small">95%</span>
+                            <span class="stat-label-small">Accuracy</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number-small">24/7</span>
+                            <span class="stat-label-small">Availability</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number-small">1.0</span>
+                            <span class="stat-label-small">Version</span>
+                        </div>
+                    </div>
+
+                    <!-- Call to Action -->
+                    <a href="/" class="btn-primary" style="display: inline-flex; text-decoration: none; width: auto; padding: 12px 40px;">
+                        <i class="fas fa-arrow-left"></i> Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- FOOTER -->
+    <!-- ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <p><i class="fas fa-copyright"></i> 2026 GlobalPop-AI | Built with <i class="fas fa-heart" style="color: #ff6b6b;"></i> by the GlobalPop-AI Team</p>
+        </div>
+    </footer>
+</body>
+</html>

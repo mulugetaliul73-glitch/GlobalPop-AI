@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlobalPop-AI | AI Population Estimator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+</head>
+<body>
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-globe-americas"></i>
+                <span>GlobalPop-AI</span>
+                <span class="nav-badge">v2.0</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="active"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="/about"><i class="fas fa-info-circle"></i> About</a>
+                <a href="#" onclick="testDatabase()"><i class="fas fa-database"></i> Test DB</a>
+                <a href="#" onclick="fetchStats(); refreshStats();"><i class="fas fa-chart-line"></i> Stats</a>
+                <a href="#" onclick="showHistory()"><i class="fas fa-history"></i> History</a>
+                <a href="#" onclick="showManageData()"><i class="fas fa-plus-circle"></i> Manage Data</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-robot"></i> AI-Powered</div>
+            <h1>GlobalPop-AI</h1>
+            <p class="hero-subtitle">
+                Multi-Modal Artificial Intelligence Framework for<br>
+                <span class="highlight">Scalable Global Population Estimation</span>
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="totalPredictions">0</span>
+                    <span class="stat-label">Predictions Made</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="totalCensus">0</span>
+                    <span class="stat-label">Census Records</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">195+</span>
+                    <span class="stat-label">Countries Supported</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="accuracyDisplay">--%</span>
+                    <span class="stat-label">Model Accuracy</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN DASHBOARD -->
+    <section class="dashboard">
+        <div class="container">
+            <!-- Input Panel -->
+            <div class="card input-card">
+                <div class="card-header">
+                    <i class="fas fa-robot"></i>
+                    <h2>AI Population Estimator</h2>
+                    <span class="card-badge" id="modelStatus">AI: Off</span>
+                </div>
+                <div class="card-body">
+                    <div class="input-group">
+                        <label for="locationInput"><i class="fas fa-map-pin"></i> Location Name</label>
+                        <input type="text" id="locationInput" placeholder="e.g., Addis Ababa, Ethiopia" value="Addis Ababa, Ethiopia">
+                        <div class="input-suggestions">
+                            <span class="suggestion-tag" onclick="setLocation('Addis Ababa, Ethiopia')">🇪🇹 Addis Ababa</span>
+                            <span class="suggestion-tag" onclick="setLocation('Lagos, Nigeria')">🇳🇬 Lagos</span>
+                            <span class="suggestion-tag" onclick="setLocation('Nairobi, Kenya')">🇰🇪 Nairobi</span>
+                            <span class="suggestion-tag" onclick="setLocation('Cairo, Egypt')">🇪🇬 Cairo</span>
+                            <span class="suggestion-tag" onclick="setLocation('Accra, Ghana')">🇬🇭 Accra</span>
+                            <span class="suggestion-tag" onclick="setLocation('Kampala, Uganda')">🇺🇬 Kampala</span>
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn-primary" onclick="getPrediction()"><i class="fas fa-rocket"></i> Generate Estimate</button>
+                        <button class="btn-secondary" onclick="clearResult()"><i class="fas fa-undo"></i> Clear</button>
+                    </div>
+                    <div style="margin-top: 15px; border-top: 1px solid var(--border-color); padding-top: 15px;">
+                        <button class="btn-small" id="trainBtn" onclick="trainModel()" style="width:100%; justify-content:center;"><i class="fas fa-brain"></i> Train AI Model</button>
+                        <div id="trainStatus" style="margin-top:10px; font-size:0.85rem; display:none;"></div>
+                        <p style="font-size:0.7rem; color:var(--text-muted); margin-top:5px; text-align:center;">Train the AI using your census data for better predictions</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result Panel -->
+            <div class="card result-card" id="resultCard">
+                <div class="card-header">
+                    <i class="fas fa-chart-bar"></i>
+                    <h2>Estimation Result</h2>
+                    <span class="card-badge" id="resultBadge">Ready</span>
+                </div>
+                <div class="card-body" id="resultBody">
+                    <div class="loading" id="loadingIndicator">
+                        <div class="spinner"></div>
+                        <p>Analyzing satellite and demographic data...</p>
+                        <p class="loading-sub">Processing multi-modal AI models</p>
+                    </div>
+                    <div class="result-content" id="resultContent" style="display:none;">
+                        <div class="result-location">
+                            <i class="fas fa-location-dot"></i>
+                            <span id="resultLocation">Unknown</span>
+                            <span class="result-year" id="resultYear">2024</span>
+                        </div>
+                        <div class="result-population">
+                            <span class="population-number" id="resultPopulation">0</span>
+                            <span class="population-label">Estimated Population</span>
+                        </div>
+                        <div class="result-stats">
+                            <div class="result-stat"><span class="stat-label">Confidence</span><span class="stat-value confidence-value" id="resultConfidence">0%</span></div>
+                            <div class="result-stat"><span class="stat-label">Growth Rate</span><span class="stat-value" id="resultGrowth">0%</span></div>
+                            <div class="result-stat"><span class="stat-label">Year</span><span class="stat-value" id="resultYearDisplay">2024</span></div>
+                            <div class="result-stat"><span class="stat-label">Processing</span><span class="stat-value" id="resultProcessing">0 ms</span></div>
+                        </div>
+                        <div class="result-model" id="resultModel" style="font-size:0.8rem; color:var(--text-muted); margin-top:5px;"></div>
+                        <div class="result-message" id="resultMessage"></div>
+                        <div class="result-timestamp" id="resultTimestamp"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DATABASE STATUS -->
+    <section class="db-status" id="dbSection">
+        <div class="container" style="display:block;">
+            <div class="card" style="max-width:900px; margin:0 auto;">
+                <div class="card-header">
+                    <i class="fas fa-database"></i>
+                    <h2>Database Status</h2>
+                    <span class="card-badge" id="dbBadge">Checking...</span>
+                </div>
+                <div class="card-body">
+                    <div class="db-info" id="dbStatus">
+                        <i class="fas fa-spinner fa-spin"></i> Checking connection to MySQL...
+                    </div>
+                    <div class="db-actions">
+                        <button class="btn-small" onclick="checkDBStatus()"><i class="fas fa-sync-alt"></i> Refresh</button>
+                        <button class="btn-small" onclick="fetchCensusData()"><i class="fas fa-table"></i> View Census Data</button>
+                        <button class="btn-small" onclick="fetchStats()"><i class="fas fa-chart-pie"></i> View Stats</button>
+                        <button class="btn-small" onclick="showHistory()"><i class="fas fa-history"></i> View History</button>
+                        <button class="btn-small" onclick="showManageData()"><i class="fas fa-plus-circle"></i> Add Data</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CENSUS DATA TABLE -->
+    <section class="census-data" id="censusSection" style="display:none;">
+        <div class="container" style="display:block;">
+            <div class="card" style="max-width:1200px; margin:0 auto;">
+                <div class="card-header">
+                    <i class="fas fa-table"></i>
+                    <h2>Census Data Records</h2>
+                    <button class="btn-close" onclick="closeCensus()">✕</button>
+                </div>
+                <div class="card-body">
+                    <div id="censusTableContainer"><p><i class="fas fa-spinner fa-spin"></i> Loading data...</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="census-data" id="statsSection" style="display:none;">
+        <div class="container" style="display:block;">
+            <div class="card" style="max-width:900px; margin:0 auto;">
+                <div class="card-header">
+                    <i class="fas fa-chart-pie"></i>
+                    <h2>System Statistics</h2>
+                    <button class="btn-close" onclick="closeStats()">✕</button>
+                </div>
+                <div class="card-body">
+                    <div id="statsContainer"><p><i class="fas fa-spinner fa-spin"></i> Loading statistics...</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HISTORY SECTION -->
+    <section class="census-data" id="historySection" style="display:none;">
+        <div class="container" style="display:block;">
+            <div class="card" style="max-width:1200px; margin:0 auto;">
+                <div class="card-header">
+                    <i class="fas fa-history"></i>
+                    <h2>Prediction History</h2>
+                    <button class="btn-close" onclick="closeHistory()">✕</button>
+                </div>
+                <div class="card-body">
+                    <div id="historyContainer"><p><i class="fas fa-spinner fa-spin"></i> Loading history...</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MANAGE DATA SECTION -->
+    <section class="census-data" id="manageSection" style="display:none;">
+        <div class="container" style="display:block;">
+            <div class="card" style="max-width:800px; margin:0 auto;">
+                <div class="card-header">
+                    <i class="fas fa-plus-circle"></i>
+                    <h2>Add New Census Record</h2>
+                    <button class="btn-close" onclick="closeManage()">✕</button>
+                </div>
+                <div class="card-body">
+                    <form id="addCensusForm" onsubmit="submitCensus(event)">
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                            <div class="input-group"><label>Country *</label><input type="text" id="newCountry" placeholder="e.g., Ethiopia" required></div>
+                            <div class="input-group"><label>Region</label><input type="text" id="newRegion" placeholder="e.g., Oromia"></div>
+                            <div class="input-group"><label>City</label><input type="text" id="newCity" placeholder="e.g., Adama"></div>
+                            <div class="input-group"><label>Year *</label><input type="number" id="newYear" placeholder="2024" required></div>
+                            <div class="input-group"><label>Population *</label><input type="number" id="newPopulation" placeholder="500000" required></div>
+                            <div class="input-group"><label>Area (km²)</label><input type="number" id="newArea" placeholder="150" step="0.01"></div>
+                            <div class="input-group" style="grid-column:span 2;"><label>Density</label><input type="number" id="newDensity" placeholder="Auto-calculated or enter manually" step="0.01"></div>
+                        </div>
+                        <button type="submit" class="btn-primary" style="margin-top:15px; width:100%;"><i class="fas fa-save"></i> Add Census Record</button>
+                    </form>
+                    <div id="addMessage" style="margin-top:15px; display:none;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container" style="display:block;">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <p><i class="fas fa-copyright"></i> 2026 GlobalPop-AI | Built with <i class="fas fa-heart" style="color:#FF6B6B;"></i> using Flask, MySQL &amp; AI</p>
+                </div>
+                <div class="footer-right">
+                    <span class="footer-version">Version 2.0.0</span>
+                    <span class="footer-divider">|</span>
+                    <span class="footer-status" id="footerStatus">
+                        <i class="fas fa-circle" style="color:#7BED9F;"></i> Online
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

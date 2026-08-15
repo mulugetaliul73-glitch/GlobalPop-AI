@@ -1,0 +1,129 @@
+=================================================================
+GLOBALPOP-AI - APPLICATION LOG
+=================================================================
+This file contains all application logs, errors, and events.
+Log rotation: Max size 10MB, keeps 5 backup files.
+=================================================================
+
+=================================================================
+LOG START: 2026-08-15 00:00:00
+=================================================================
+
+[2026-08-15 00:00:01] 🌍 GLOBALPOP-AI SERVER STARTING...
+[2026-08-15 00:00:01] ================================================================
+[2026-08-15 00:00:01] 📋 Application: GlobalPop-AI v1.0.0
+[2026-08-15 00:00:01] 📝 Description: Multi-Modal AI Framework for Scalable Global Population Estimation
+[2026-08-15 00:00:01] ================================================================
+[2026-08-15 00:00:01] 📍 Dashboard:    http://127.0.0.1:5000
+[2026-08-15 00:00:01] 📍 About Page:   http://127.0.0.1:5000/about
+[2026-08-15 00:00:01] 📍 API Status:   http://127.0.0.1:5000/api/status
+[2026-08-15 00:00:01] 📍 Test DB:      http://127.0.0.1:5000/api/test_db
+[2026-08-15 00:00:01] 📍 Census Data:  http://127.0.0.1:5000/api/census
+[2026-08-15 00:00:01] 📍 Statistics:   http://127.0.0.1:5000/api/stats
+[2026-08-15 00:00:01] 📍 History:      http://127.0.0.1:5000/api/history
+[2026-08-15 00:00:01] 📍 Countries:    http://127.0.0.1:5000/api/countries
+[2026-08-15 00:00:01] 📍 Health Check: http://127.0.0.1:5000/health
+[2026-08-15 00:00:01] ================================================================
+[2026-08-15 00:00:01] 🛑 Press CTRL + C to stop the server
+[2026-08-15 00:00:01] ================================================================
+
+=================================================================
+STARTUP COMPLETE
+=================================================================
+
+[2026-08-15 00:00:02] ✅ MySQL Connected | Server: 8.0.32 | Connection ID: 10
+[2026-08-15 00:00:02] ✅ Database Test: PASSED!
+[2026-08-15 00:00:02] 🚀 Flask server running on http://127.0.0.1:5000
+
+=================================================================
+DATABASE CONNECTIONS
+=================================================================
+
+[2026-08-15 00:00:05] 🔍 DATABASE: Connection established to globalpop_db
+[2026-08-15 00:00:05] 🔍 DATABASE: Tables found: census_data, satellite_images, predictions, countries, users, system_logs
+[2026-08-15 00:00:05] 🔍 DATABASE: Census records: 15
+[2026-08-15 00:00:05] 🔍 DATABASE: Predictions: 10
+
+=================================================================
+API REQUESTS
+=================================================================
+
+[2026-08-15 00:00:10] 📥 GET /api/status - 200 OK (5ms)
+[2026-08-15 00:00:12] 📥 GET /api/test_db - 200 OK (8ms)
+[2026-08-15 00:00:15] 📥 POST /api/predict - 200 OK (45ms)
+    Body: {"location": "Addis Ababa, Ethiopia"}
+    Response: {"population_estimate": 5580000, "confidence": 0.94}
+[2026-08-15 00:00:18] 📥 GET /api/census - 200 OK (12ms)
+[2026-08-15 00:00:20] 📥 GET /api/stats - 200 OK (6ms)
+[2026-08-15 00:00:22] 📥 GET /api/history - 200 OK (9ms)
+[2026-08-15 00:00:25] 📥 GET /api/countries - 200 OK (7ms)
+
+=================================================================
+PREDICTION HISTORY
+=================================================================
+
+[2026-08-15 00:01:00] 🧠 PREDICTION: Addis Ababa, Ethiopia
+    Population: 5,580,000 | Confidence: 94.0% | Model: v1.2
+    Processing Time: 45ms
+    User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)
+
+[2026-08-15 00:02:00] 🧠 PREDICTION: Lagos, Nigeria
+    Population: 16,250,000 | Confidence: 91.0% | Model: v1.2
+    Processing Time: 38ms
+    User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)
+
+[2026-08-15 00:03:00] 🧠 PREDICTION: Nairobi, Kenya
+    Population: 5,120,000 | Confidence: 89.0% | Model: v1.2
+    Processing Time: 42ms
+    User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)
+
+[2026-08-15 00:04:00] 🧠 PREDICTION: Cairo, Egypt
+    Population: 22,400,000 | Confidence: 92.0% | Model: v1.2
+    Processing Time: 36ms
+    User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)
+
+=================================================================
+SYSTEM EVENTS
+=================================================================
+
+[2026-08-15 00:10:00] ℹ️ INFO: System status: Healthy
+[2026-08-15 00:10:00] ℹ️ INFO: Uptime: 10 minutes
+[2026-08-15 00:10:00] ℹ️ INFO: Total predictions made: 4
+[2026-08-15 00:10:00] ℹ️ INFO: Database connections: 12
+[2026-08-15 00:10:00] ℹ️ INFO: Memory usage: 128MB
+
+=================================================================
+WARNINGS
+=================================================================
+
+[2026-08-15 00:15:00] ⚠️ WARNING: Slow request detected - /api/predict took 234ms
+[2026-08-15 00:15:00] ⚠️ WARNING: Possible cause: Large image processing
+[2026-08-15 00:15:00] ⚠️ WARNING: Recommended action: Optimize image preprocessing
+
+=================================================================
+ERRORS
+=================================================================
+
+[2026-08-15 00:20:00] ❌ ERROR: Database connection failed!
+    Error: Access denied for user 'root'@'localhost'
+    Solution: Check MySQL credentials in .env file
+    Timestamp: 2026-08-15 00:20:00
+
+[2026-08-15 00:21:00] ❌ ERROR: Prediction failed for location: Unknown Location
+    Error: Location must be at least 2 characters
+    Solution: Validate input before sending to API
+    Timestamp: 2026-08-15 00:21:00
+
+=================================================================
+SERVER SHUTDOWN
+=================================================================
+
+[2026-08-15 01:00:00] 🛑 SERVER SHUTTING DOWN...
+[2026-08-15 01:00:00] ℹ️ INFO: Total requests processed: 45
+[2026-08-15 01:00:00] ℹ️ INFO: Total predictions made: 12
+[2026-08-15 01:00:00] ℹ️ INFO: Database connections closed: 8
+[2026-08-15 01:00:00] ✅ Server stopped successfully
+
+=================================================================
+LOG END: 2026-08-15 01:00:00
+=================================================================

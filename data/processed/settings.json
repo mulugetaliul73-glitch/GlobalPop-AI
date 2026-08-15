@@ -1,0 +1,102 @@
+{
+    // ============================================================
+    // GLOBALPOP-AI - VS CODE SETTINGS
+    // ============================================================
+    
+    // ---------- PYTHON INTERPRETER ----------
+    // Use Python 3.14 from your system
+    "python.defaultInterpreterPath": "C:\\Users\\mirac\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    
+    // ---------- PYTHON ENVIRONMENT ----------
+    "python.terminal.activateEnvironment": true,
+    "python.terminal.activateEnvInCurrentTerminal": true,
+    "python.analysis.typeCheckingMode": "basic",
+    
+    // ---------- FORMATTING ----------
+    "editor.formatOnSave": true,
+    "editor.formatOnPaste": false,
+    "editor.formatOnType": false,
+    "editor.codeActionsOnSave": {
+        "source.organizeImports": "explicit"
+    },
+    
+    // ---------- FILE ASSOCIATIONS ----------
+    "files.associations": {
+        "*.html": "html",
+        "*.css": "css",
+        "*.js": "javascript",
+        "*.py": "python",
+        "*.env": "dotenv",
+        "*.log": "log",
+        "*.csv": "csv"
+    },
+    
+    // ---------- EMMET (HTML/CSS Shortcuts) ----------
+    "emmet.includeLanguages": {
+        "html": "html",
+        "css": "css",
+        "javascript": "javascript"
+    },
+    
+    // ---------- LIVE SERVER ----------
+    "liveServer.settings.port": 5501,
+    "liveServer.settings.root": "/backend",
+    
+    // ---------- PYTHON LINTING ----------
+    "python.linting.enabled": true,
+    "python.linting.pylintEnabled": false,
+    "python.linting.flake8Enabled": true,
+    "python.linting.flake8Args": [
+        "--max-line-length=120",
+        "--ignore=E501,F401"
+    ],
+    
+    // ---------- PYTHON AUTOCOMPLETE ----------
+    "python.analysis.autoImportCompletions": true,
+    "python.analysis.autoSearchPaths": true,
+    "python.analysis.useLibraryCodeForTypes": true,
+    
+    // ---------- EDITOR SETTINGS ----------
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.detectIndentation": false,
+    "editor.wordWrap": "on",
+    "editor.minimap.enabled": true,
+    "editor.renderWhitespace": "selection",
+    "editor.bracketPairColorization.enabled": true,
+    "editor.guides.bracketPairs": "active",
+    
+    // ---------- FILES ----------
+    "files.exclude": {
+        "**/.git": true,
+        "**/.DS_Store": true,
+        "**/__pycache__": true,
+        "**/*.pyc": true
+    },
+    
+    // ---------- TERMINAL ----------
+    "terminal.integrated.defaultProfile.windows": "PowerShell",
+    "terminal.integrated.cursorStyle": "block",
+    "terminal.integrated.fontSize": 14,
+    
+    // ---------- WORKBENCH ----------
+    "workbench.iconTheme": "material-icon-theme",
+    "workbench.colorTheme": "Default Dark Modern",
+    "workbench.startupEditor": "none",
+    "workbench.editor.enablePreview": false,
+    
+    // ---------- DEBUGGING ----------
+    "debug.onTaskErrors": "showErrors",
+    "debug.internalConsoleOptions": "openOnSessionStart",
+    
+    // ---------- SEARCH ----------
+    "search.exclude": {
+        "**/node_modules": true,
+        "**/bower_components": true,
+        "**/__pycache__": true,
+        "**/.venv": true,
+        "**/venv": true,
+        "**/env": true,
+        "**/logs": true
+    }
+}
